@@ -17,6 +17,32 @@ ogimage: "lastfm-widget-netlify-functions.png"
 
 Would it not be great to share what I'm listening to on my website? I've been using [LastFM](https://www.last.fm) for years to track my listening habits and I thought it would be great to use their API to do so. The hard part though was my site is "static" built with [eleventy (11ty)](https://www.11ty.dev), it's a static site generator which means a build process puts all the files together and turns it into HTML every time I push commits to GitHub. The files are static and can't dynamically change like a Node.js or Wordpress website. So I needed a way to get the data from LastFM and display it on my site. I could have used a JavaScript fetch request to get the data, but that would mean exposing my API key to the world. I needed a way to get the data securely and Netlify (serverless) functions was the answer.
 
+## Update 10 December 2026
+
+Last.fm changed its API on 1 December 2026. Reading data, including the `user.getRecentTracks` method this widget uses, now needs the owner of the API key to have an active [Last.fm Pro](https://www.last.fm/pro) subscription. Without Pro, every request returns a `403` with this error:
+
+```json
+{
+  "message": "Pro Required - The owner of this API key must have an active Pro subscription to call this method",
+  "error": 33
+}
+```
+
+Scrobbling still works on a free account, so Last.fm keeps recording what you play. You just can't read it back out through the API.
+
+If you have Pro, the code in this guide still works. I don't, so I've switched my widget over to [ListenBrainz](https://listenbrainz.org), a free and open source alternative run by the MetaBrainz Foundation. It connects straight to Spotify, and reading your recent listens doesn't need an API key:
+
+```javascript
+const response = await fetch(
+  `https://api.listenbrainz.org/1/user/${username}/listens?count=1`,
+);
+const data = await response.json();
+const track = data.payload.listens[0].track_metadata;
+// track.artist_name, track.track_name, track.release_name
+```
+
+With no key to hide, you could even call ListenBrainz straight from the browser and skip the serverless function. ListenBrainz doesn't return album art, so I get the cover from Spotify's public [oEmbed endpoint](https://developer.spotify.com/documentation/embeds/reference/oembed) instead. The widget HTML and CSS below haven't changed.
+
 Here is the transcript from my [latest how-to guide](https://www.youtube.com/watch?v=okbDFf-eIqk) on how to make a [LastFM widget](https://www.last.fm) for your own website showing your last played song that uses [Netlify functions](https://www.netlify.com/products/functions/) (serverless functions).
 
 <https://www.youtube.com/watch?v=okbDFf-eIqk>
