@@ -175,6 +175,28 @@ describe("GET /api/lastplayed", () => {
     );
   });
 
+  it("tells browsers not to cache successful responses", async () => {
+    mockFetch(() =>
+      jsonResponse(
+        listensPayload({ artist_name: "Artist", track_name: "Track" }),
+      ),
+    );
+
+    const response = await request(app).get("/api/lastplayed");
+
+    assert.strictEqual(response.status, 200);
+    assert.strictEqual(response.headers["cache-control"], "no-store");
+  });
+
+  it("tells browsers not to cache error responses", async () => {
+    mockFetch(() => jsonResponse({}, 503));
+
+    const response = await request(app).get("/api/lastplayed");
+
+    assert.strictEqual(response.status, 500);
+    assert.strictEqual(response.headers["cache-control"], "no-store");
+  });
+
   it("returns 500 when there are no listens", async () => {
     mockFetch(() => jsonResponse({ payload: { count: 0, listens: [] } }));
 
