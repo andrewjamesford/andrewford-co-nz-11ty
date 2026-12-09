@@ -232,7 +232,7 @@ app.get("/health", async (_req, res) => {
     apiStatus.openrouter = process.env.OPENROUTER_API_KEY
       ? "configured"
       : "missing";
-    apiStatus.lastfm = process.env.LASTFM_API_KEY ? "configured" : "missing";
+    apiStatus.listenbrainz = "configured";
     apiStatus.youtube = process.env.YOUTUBE_API_KEY ? "configured" : "missing";
 
     healthCheck.apis = apiStatus;

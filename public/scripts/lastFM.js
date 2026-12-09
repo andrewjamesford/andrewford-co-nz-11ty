@@ -40,6 +40,12 @@ const loadData = async () => {
       lastFMAlbum.innerText = data.album;
     }
   } catch (error) {
+    // Hide the widget rather than leaving it stuck on "Loading..."
+    const lastFMWidget = document.getElementById(LAST_FM_WIDGET_ID);
+    if (lastFMWidget) {
+      lastFMWidget.style.display = "none";
+    }
+
     const isLocalDevelopment =
       window.location.hostname === "localhost" ||
       window.location.hostname === "127.0.0.1";
