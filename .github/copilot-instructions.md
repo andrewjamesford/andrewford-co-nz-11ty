@@ -134,7 +134,7 @@ Create `.env` file with:
 
 ```bash
 API_URL=
-LASTFM_API_KEY=
+LISTENBRAINZ_USERNAME=
 SITE_URL=
 YOUTUBE_API_KEY=
 YOUTUBE_CHANNEL_ID=
@@ -159,8 +159,8 @@ docker --version
 
 ### Key Projects in Codebase
 
-- **\_data/**: Data files for build-time API fetching (latestMusic.mjs, latestVideos.mjs)
-- **api/**: Express API server with routes for Last.fm, YouTube, and chatbot
+- **\_data/**: Data files for build-time API fetching (latestVideos.mjs)
+- **api/**: Express API server with routes for ListenBrainz, YouTube, and chatbot
 - **functions/**: Legacy serverless functions (maintained for compatibility)
 - **content/**: All markdown content and articles
 - **tests/**: Multi-layered testing (Jest, Supertest, Integration, E2E)

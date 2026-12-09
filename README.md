@@ -8,7 +8,7 @@ A modern, fast personal blog built with [11ty](https://www.11ty.dev/) featuring 
 
 - **Static Site Generation** with 11ty for lightning-fast performance
 - **AI-Powered Chatbot** using RAG (Retrieval-Augmented Generation) with OpenAI
-- **Dynamic Content Integration** with Last.fm and YouTube APIs
+- **Dynamic Content Integration** with ListenBrainz and YouTube APIs
 - **Modern Development Stack** with Docker, Node.js 20+, and automated testing
 - **SEO Optimized** with structured data, meta tags, and performance optimization
 - **Responsive Design** with modern CSS and image optimization
@@ -27,7 +27,7 @@ A modern, fast personal blog built with [11ty](https://www.11ty.dev/) featuring 
 
 - **Express.js**: REST API server for dynamic functionality
 - **Vector Search**: FAISS-based vector store for content search
-- **External APIs**: Last.fm music data, YouTube video feeds
+- **External APIs**: ListenBrainz music data, YouTube video feeds
 - **AI Integration**: OpenAI GPT for chatbot responses
 
 ### Infrastructure
@@ -85,7 +85,7 @@ A modern, fast personal blog built with [11ty](https://www.11ty.dev/) featuring 
 npm run dev
 
 # Start only the 11ty UI server
-# Note: chatbot and Last.fm widgets will fail unless the API server is also running on localhost:3080
+# Note: chatbot and music widgets will fail unless the API server is also running on localhost:3080
 npm run dev:ui
 
 # Build static site only
@@ -123,7 +123,7 @@ OPENROUTER_API_KEY=your_openrouter_key_here
 OPENROUTER_MODEL=openai/gpt-4
 
 # External APIs (Optional - for dynamic content)
-LASTFM_API_KEY=your_lastfm_api_key_here
+LISTENBRAINZ_USERNAME=indysonic
 YOUTUBE_API_KEY=your_youtube_api_key_here
 YOUTUBE_CHANNEL_ID=your_youtube_channel_id_here
 
@@ -139,11 +139,13 @@ ALLOWED_ORIGINS=["https://andrewford.co.nz"]
 2. Create an account and generate an API key
 3. Add to `.env` as `OPENAI_API_KEY`
 
-**Last.fm API Key** (Optional - for music integration):
+**ListenBrainz** (Optional - for the "Last listening to" widget):
 
-1. Visit [Last.fm API](https://www.last.fm/api)
-2. Create an application to get an API key
-3. Add to `.env` as `LASTFM_API_KEY`
+1. Create an account at [ListenBrainz](https://listenbrainz.org/)
+2. Connect Spotify under Settings, Connect services
+3. Add your username to `.env` as `LISTENBRAINZ_USERNAME` (defaults to `indysonic`)
+
+No API key is needed. Album art comes from the Cover Art Archive when ListenBrainz has matched the release, otherwise from Spotify's public oEmbed endpoint.
 
 **YouTube API Key** (Optional - for video integration):
 
@@ -244,7 +246,7 @@ The project includes `coolify.yaml` for automated deployment on Coolify:
 
 ### Content APIs
 
-- `GET /api/lastplayed` - Latest music from Last.fm
+- `GET /api/lastplayed` - Latest music from ListenBrainz
 - `GET /api/latest-uploads` - Recent YouTube videos
 
 ### Health Check
