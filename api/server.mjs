@@ -188,7 +188,11 @@ app.use(createRedirectMiddleware());
 app.use((req, res, next) => {
   const url = req.url;
 
-  if (url.match(/\.(html?)$/i) || url === "/" || !url.includes(".")) {
+  // API and health responses change often, and a cached error would keep
+  // widgets broken in the browser long after the server recovers.
+  if (req.path.startsWith("/api/") || req.path === "/health") {
+    res.setHeader("Cache-Control", "no-store");
+  } else if (url.match(/\.(html?)$/i) || url === "/" || !url.includes(".")) {
     res.setHeader("Cache-Control", "public, max-age=3600, must-revalidate");
   } else if (!path.extname(url)) {
     res.setHeader("Cache-Control", "public, max-age=86400");
