@@ -8,6 +8,10 @@ services:
       context: .
       dockerfile: Dockerfile
       target: production
+      args:
+        OPENROUTER_EMBEDDING_MODEL: ${OPENROUTER_EMBEDDING_MODEL:-openai/text-embedding-3-small}
+      secrets:
+        - OPENROUTER_API_KEY
 
     # Container settings
     restart: unless-stopped
@@ -21,6 +25,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - SITE_URL=${SITE_URL:-https://andrewford.co.nz}
+      - OPENROUTER_EMBEDDING_MODEL=${OPENROUTER_EMBEDDING_MODEL:-openai/text-embedding-3-small}
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-https://andrewford.co.nz}
       - LOG_LEVEL=${LOG_LEVEL:-info}
 
@@ -92,6 +97,10 @@ services:
 volumes:
   app-logs:
     driver: local
+
+secrets:
+  OPENROUTER_API_KEY:
+    environment: OPENROUTER_API_KEY
 
 # Network configuration
 networks:

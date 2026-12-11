@@ -4,12 +4,17 @@ services:
       context: .
       dockerfile: Dockerfile
       target: production
+      args:
+        OPENROUTER_EMBEDDING_MODEL: ${OPENROUTER_EMBEDDING_MODEL:-openai/text-embedding-3-small}
+      secrets:
+        - OPENROUTER_API_KEY
     ports:
       - "3080:3000"
     environment:
       - NODE_ENV=production
       - PORT=3000
       - SITE_URL=http://localhost:3080
+      - OPENROUTER_EMBEDDING_MODEL=${OPENROUTER_EMBEDDING_MODEL:-openai/text-embedding-3-small}
       - ALLOWED_ORIGINS=http://localhost:3080,http://localhost:3080
     env_file:
       - .env
@@ -36,6 +41,10 @@ services:
       context: .
       dockerfile: Dockerfile
       target: builder
+      args:
+        OPENROUTER_EMBEDDING_MODEL: ${OPENROUTER_EMBEDDING_MODEL:-openai/text-embedding-3-small}
+      secrets:
+        - OPENROUTER_API_KEY
     ports:
       - "3080:3000"
       - "8080:8080" # For 11ty dev server if needed
@@ -43,6 +52,7 @@ services:
       - NODE_ENV=development
       - PORT=3000
       - SITE_URL=http://localhost:3080
+      - OPENROUTER_EMBEDDING_MODEL=${OPENROUTER_EMBEDDING_MODEL:-openai/text-embedding-3-small}
       - ALLOWED_ORIGINS=http://localhost:3080,http://localhost:3080,http://localhost:8080
     env_file:
       - .env
@@ -63,3 +73,7 @@ networks:
 volumes:
   logs:
     driver: local
+
+secrets:
+  OPENROUTER_API_KEY:
+    environment: OPENROUTER_API_KEY
