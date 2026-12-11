@@ -247,6 +247,7 @@ the supplied Compose files pass the key as a BuildKit secret. If using a custom
 embedding model, set `OPENROUTER_EMBEDDING_MODEL` to the same value at build
 and runtime. For local Docker builds, enable BuildKit and pass the key as a
 secret, for example `docker build --secret id=OPENROUTER_API_KEY,env=OPENROUTER_API_KEY .`.
+`npm run docker:build` loads the key from `.env` and passes it as a secret.
 Export the key before running Docker Compose. Do not pass it as a build argument.
 
 ## 🔍 API Endpoints

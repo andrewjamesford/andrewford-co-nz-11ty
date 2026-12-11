@@ -16,7 +16,7 @@
     "debugstart": "DEBUG=Eleventy* NODE_ENV=development npx @11ty/eleventy --serve --quiet",
     "dev:ui": "NODE_ENV=development npx @11ty/eleventy --serve",
     "dev": "concurrently \"npm run api:dev\" \"npm run dev:ui\"",
-    "docker:build": "docker build -t andrewford-blog .",
+    "docker:build": "node tools/buildDocker.mjs",
     "docker:run": "docker run -p 3000:3000 --env-file .env andrewford-blog",
     "docker:dev": "docker-compose up --build",
     "docker:prod": "docker-compose up app --build",
