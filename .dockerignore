@@ -10,6 +10,8 @@ _site
 .env.local
 .env.development
 .env.test
+.env
+.env.production
 
 # Git
 .git

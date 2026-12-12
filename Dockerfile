@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.10
 # Multi-stage Dockerfile for 11ty site with API server
 
 # Stage 1: Build stage
@@ -16,6 +17,12 @@ COPY . .
 
 # Copy vector store files
 COPY vector_store/ ./vector_store/
+
+# Keep the chatbot index aligned with the content included in this build.
+ARG OPENROUTER_EMBEDDING_MODEL=openai/text-embedding-3-small
+RUN --mount=type=secret,id=OPENROUTER_API_KEY,env=OPENROUTER_API_KEY \
+    --mount=type=cache,id=blog-vector-store,target=/vector-cache,sharing=locked \
+    VECTOR_STORE_CACHE_PATH=/vector-cache/simple_vector_store.json npm run genvector:check
 
 # Start API server in background, build the static site, then stop the server
 RUN node api/server.mjs & \
