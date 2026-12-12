@@ -23,6 +23,11 @@ const dompurifyVersion = JSON.parse(
     new URL("./node_modules/dompurify/package.json", import.meta.url),
   ),
 ).version;
+const markdownItVersion = JSON.parse(
+  readFileSync(
+    new URL("./node_modules/markdown-it/package.json", import.meta.url),
+  ),
+).version;
 
 function isArticleDetailPage(page) {
   if (!page || !page.url) {
@@ -75,8 +80,10 @@ export default async (eleventyConfig) => {
   eleventyConfig.addPassthroughCopy({
     "./public/": "/",
     "./node_modules/dompurify/dist/purify.min.js": `scripts/vendor/dompurify-${dompurifyVersion}.min.js`,
+    "./node_modules/markdown-it/dist/markdown-it.min.js": `scripts/vendor/markdown-it-${markdownItVersion}.min.js`,
   });
   eleventyConfig.addGlobalData("dompurifyVersion", dompurifyVersion);
+  eleventyConfig.addGlobalData("markdownItVersion", markdownItVersion);
   eleventyConfig.addPassthroughCopy("content/**/*.{mov,mp4,webm}");
 
   // Run Eleventy when these files change:
