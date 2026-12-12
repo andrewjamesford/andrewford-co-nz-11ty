@@ -177,6 +177,35 @@ test.describe("Chatbot Quick Tests", () => {
     await expect(loadingBubble).toBeVisible({ timeout: 5000 });
   });
 
+  test("renders assistant Markdown while blocking embedded HTML", async ({
+    page,
+  }) => {
+    await page.route("**/api/chatrag", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "text/event-stream",
+        body: [
+          'data: {"chunk":"Based on the blog post, MCP exposes **tools, resources, and prompts**. <img src=x onerror=alert(1)>"}',
+          'data: {"done":true,"sources":[]}',
+          "",
+        ].join("\n\n"),
+      });
+    });
+
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.click("#chat-toggle");
+    await page.fill("#chat-input", "What does this article say about MCP?");
+    await page.click("#chat-send");
+
+    const answer = page.locator(".chat-message.bot .chat-bubble").last();
+    await expect(answer.locator("strong")).toHaveText(
+      "tools, resources, and prompts",
+    );
+    await expect(answer.locator("img")).toHaveCount(0);
+    await expect(answer).toContainText("<img src=x onerror=alert(1)>");
+  });
+
   test("should disable chat controls while a request is in flight", async ({
     page,
   }) => {
