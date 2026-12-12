@@ -597,6 +597,39 @@ picture {
   hyphens: auto;
 }
 
+.chat-bubble > :first-child {
+  margin-top: 0;
+}
+
+.chat-bubble > :last-child {
+  margin-bottom: 0;
+}
+
+.chat-bubble pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.chat-bubble a {
+  color: #fff;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.chat-bubble code {
+  overflow-wrap: anywhere;
+}
+
+.chat-bubble table {
+  border-collapse: collapse;
+}
+
+.chat-bubble th,
+.chat-bubble td {
+  border: 1px solid currentColor;
+  padding: 0.2rem 0.4rem;
+}
+
 .chat-message.user .chat-bubble {
   background-color: var(--body-color-secondary);
   color: var(--bg-color);

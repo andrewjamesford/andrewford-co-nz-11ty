@@ -1,3 +1,20 @@
+const markdown = window.markdownit({ html: false });
+const defaultLinkOpen =
+  markdown.renderer.rules.link_open ||
+  ((tokens, index, options, environment, renderer) =>
+    renderer.renderToken(tokens, index, options));
+markdown.renderer.rules.link_open = (
+  tokens,
+  index,
+  options,
+  environment,
+  renderer,
+) => {
+  tokens[index].attrSet("target", "_blank");
+  tokens[index].attrSet("rel", "noopener noreferrer");
+  return defaultLinkOpen(tokens, index, options, environment, renderer);
+};
+
 function initializeChat() {
   const input = document.getElementById("chat-input");
   const messages = document.getElementById("chat-messages");
@@ -116,8 +133,51 @@ function initializeChat() {
 
   function appendMessage(sender, text) {
     const { messageContainer, bubble } = createMessageElements(sender);
-    bubble.textContent = text;
+    if (sender.toLowerCase() === "bot") {
+      bubble.innerHTML = renderMarkdown(text);
+    } else {
+      bubble.textContent = text;
+    }
     appendMessageContainer(messageContainer);
+  }
+
+  function renderMarkdown(text) {
+    if (typeof DOMPurify === "undefined") {
+      throw new Error(
+        "DOMPurify is not available to sanitize the chatbot response.",
+      );
+    }
+
+    return DOMPurify.sanitize(markdown.render(text), {
+      ALLOWED_TAGS: [
+        "a",
+        "blockquote",
+        "br",
+        "code",
+        "del",
+        "em",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "hr",
+        "li",
+        "ol",
+        "p",
+        "pre",
+        "strong",
+        "table",
+        "tbody",
+        "td",
+        "th",
+        "thead",
+        "tr",
+        "ul",
+      ],
+      ALLOWED_ATTR: ["href", "rel", "target"],
+    });
   }
 
   function formatUrlForDisplay(url) {
@@ -236,7 +296,7 @@ function initializeChat() {
         bubble.classList.remove("loading-bubble");
         bubble.innerHTML = ""; // Clear loading dots
       }
-      bubble.textContent = text;
+      bubble.innerHTML = renderMarkdown(text);
       scrollMessagesToBottom();
     }
   }
